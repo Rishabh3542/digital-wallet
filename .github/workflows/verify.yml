@@ -1,0 +1,36 @@
+name: Verify wallet
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile, run unit tests and start PostgreSQL
+        run: |
+          echo "DB_PASSWORD=$(openssl rand -hex 24)" > .env
+          docker compose up --build --detach
+      - name: Exercise the HTTP API and concurrent transfers
+        run: python3 scripts/smoke.py
+      - name: Exercise desktop and mobile layouts
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ui"
+          source "$RUNNER_TEMP/ui/bin/activate"
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python scripts/browser_test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wallet-previews
+          path: out/*.png
+          if-no-files-found: error
+      - name: Show diagnostics
+        if: failure()
+        run: docker compose logs --tail 120 app
+      - name: Remove disposable CI containers
+        if: always()
+        run: docker compose down --volumes

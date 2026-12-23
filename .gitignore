@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+target/
+out/
+*.log
+*.pem
+*.key
+*.p12
+*.jks
+*.dump
+*.iml
+.idea/
+.vscode/
+.DS_Store
+__pycache__/
+*.pyc

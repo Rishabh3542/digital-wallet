@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paise · Demo wallet</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><i aria-hidden="true">₹</i>Paise</div>
+<span class="tag">Demo funds</span><button id="logout" class="quiet" hidden>Sign out</button></div></header>
+<main class="wrap">
+  <div id="notice" role="status" hidden></div>
+  <section id="guest" hidden>
+    <div class="intro">
+      <small>WALLET SANDBOX</small>
+      <h1>Try a transfer.<br>Track every paise.</h1>
+      <p>Start with ₹1,000 in demo funds. Create a second wallet to send your first payment and see both sides of the transfer.</p>
+    </div>
+    <div class="panel login">
+      <form id="account">
+        <h2 id="heading">Sign in</h2>
+        <label for="user">Wallet handle</label>
+        <input id="user" autocomplete="username" placeholder="e.g. rishabh" pattern="[A-Za-z][A-Za-z0-9_]{2,23}" title="3–24 letters, digits or underscores, starting with a letter" required>
+        <label for="password">Password</label>
+        <input type="password" autocomplete="current-password" id="password" minlength="10" required placeholder="At least 10 characters">
+        <button id="submitAuth">Sign in →</button>
+      </form>
+      <button class="link" id="toggle">Create a demo wallet</button>
+    </div>
+  </section>
+  <section id="member" hidden>
+    <div class="sectionTitle"><h1>Wallet overview</h1><button class="quiet" id="refresh">↻ Refresh</button></div>
+    <div class="grid">
+      <div>
+        <div class="card"><small>AVAILABLE BALANCE</small><strong id="balance"></strong>
+          <div class="owner"><b id="owner"></b><span>INR</span></div>
+        </div>
+        <div class="panel activity">
+          <div class="sectionTitle"><h2>Activity</h2><span>Newest first</span></div>
+          <div id="items"></div>
+          <button class="link" id="more" hidden>Load older transfers</button>
+        </div>
+      </div>
+      <div class="panel pay">
+        <form id="transfer">
+          <h2>Send money</h2>
+          <label for="recipient">Recipient handle</label>
+          <input id="recipient" required placeholder="e.g. ananya" pattern="[A-Za-z][A-Za-z0-9_]{2,23}" autocomplete="off">
+          <label for="amount">Amount in rupees</label>
+          <input id="amount" placeholder="0.00" required inputmode="decimal" pattern="[0-9]{1,7}([.][0-9]{1,2})?">
+          <button id="review">Review transfer →</button>
+        </form>
+        <p class="hint">Use a registered demo handle. No real money moves.</p>
+      </div>
+    </div>
+  </section>
+  <dialog id="confirmBox" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Confirm transfer</h2>
+    <p id="summary"></p><button id="send">Confirm and send</button>
+    <button id="cancel" class="link">Cancel</button>
+  </dialog>
+</main>
+<footer class="wrap">Paise &nbsp; / &nbsp; Educational simulation &nbsp; · &nbsp; Use fictional details only</footer>
+</body>
+</html>
